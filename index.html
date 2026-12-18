@@ -39,10 +39,27 @@ p, ul, ol { margin: 0 0 0.9em; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.75rem 1rem; z-index: 1; }
 
 /* 頁首與頁尾 */
-.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; padding-block: 0.75rem; }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; padding-block: 0.5rem; }
+.top .main { order: 3; flex: 1 0 100%; justify-content: space-between; gap: 0; margin: 0 -0.5rem; border-top: 1px solid var(--line); }
+.top .main a { flex: 1; justify-content: center; padding: 0 0.5rem; text-align: center; }
+.top .main a[aria-current] { box-shadow: inset 0 -3px var(--rose); }
+.top .langs { margin-left: auto; }
+/* 語言選單：手機和電腦都收在品牌列右邊 */
+.lang { position: relative; margin-left: auto; order: 2; }
+.lang summary { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0 0.25rem 0 0.5rem; border-radius: 10px; color: var(--soft); font-size: 0.9375rem; cursor: pointer; list-style: none; }
+.lang summary:hover, .lang[open] summary { color: var(--rose); }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary::after { content: ""; width: 0.35rem; height: 0.35rem; margin: -0.2rem 0 0 0.1rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.lang[open] summary::after { margin-top: 0.2rem; transform: rotate(-135deg); }
+.lang svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.menu { position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 10; min-width: 10rem; padding: 0.35rem; border-radius: 16px; background: var(--paper); box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgb(80 50 40 / 0.15); }
+.menu a { display: flex; align-items: center; min-height: 44px; padding: 0 0.9rem; border-radius: 10px; color: var(--ink); text-decoration: none; }
+.menu a:hover { background: var(--blush); }
+.menu a[aria-current] { color: var(--rose); font-weight: 700; }
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; font: 700 1.25rem var(--round); color: var(--ink); text-decoration: none; }
 .brand img { border-radius: 9px; }
 .links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.top .links.langs a { min-height: 44px; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--soft); text-decoration: none; }
 .links a:hover { color: var(--rose); text-decoration: underline; }
 .links a[aria-current] { color: var(--rose); font-weight: 600; }
@@ -67,11 +84,16 @@ p, ul, ol { margin: 0 0 0.9em; }
 @media (max-width: 51.99rem) { .feature > div { width: 100%; } }
 .feature p { color: var(--soft); margin: 0.9rem 0 0; max-width: 32rem; }
 .tag { display: inline-block; margin: 0 0 0.6rem; padding: 0.1rem 0.7rem; border-radius: 999px; background: var(--blush); color: #8f3157; font-size: 0.9375rem; font-weight: 600; }
-.more { display: grid; gap: 0 3rem; padding: 0; margin: 1.5rem 0 0; list-style: none; }
-.more li { padding: 1.1rem 0; border-top: 1px solid var(--line); }
-.more h3 { font-size: 1.1875rem; }
-.more p { color: var(--soft); margin: 0.25rem 0 0; }
-.more .tag { margin: 0.5rem 0 0; }
+.more { display: grid; gap: 1rem; margin: 1.5rem 0 0; }
+.more section { padding: 1.25rem 1.5rem; border-radius: 20px; background: var(--paper); }
+.more h3 { font-size: 1.1875rem; color: var(--rose); }
+.more ul { margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.more li { display: flex; flex-direction: column; align-items: flex-start; padding: 0.75rem 0; border-top: 1px solid var(--line); }
+.more li:first-child { border-top: 0; }
+.more strong { font-family: var(--round); }
+.more span { color: var(--soft); }
+.more .tag { margin: 0.25rem 0; }
+.more-link { margin: 1.25rem 0 0; font-weight: 600; }
 .block { padding-block: 3rem; }
 .scroll { overflow-x: auto; margin-top: 1.25rem; }
 table { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: 16px; overflow: hidden; }
@@ -93,11 +115,20 @@ thead th:last-child, td:last-child { color: var(--rose); font-weight: 600; }
 /* 使用說明 */
 .wide { max-width: 72rem; }
 .manual { display: grid; gap: 1rem 4rem; margin-top: 1.5rem; }
-.page .toc ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+/* 手機：目錄固定在最上面，單列橫向捲動 */
+/* 手機：目錄收成一個固定在最上面的「目錄」按鈕，點開是兩欄清單；電腦版用左側欄 */
+.toc { display: none; }
+.toc-m { position: sticky; top: 0; z-index: 5; margin: 0 -1.25rem; background: var(--cream); border-bottom: 1px solid var(--line); }
+.toc-m summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 1.25rem; color: var(--rose); font-weight: 700; cursor: pointer; list-style: none; }
+.toc-m summary::-webkit-details-marker { display: none; }
+.toc-m summary::after { content: ""; width: 0.55rem; height: 0.55rem; margin-top: -0.25rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.toc-m[open] summary::after { margin-top: 0.25rem; transform: rotate(-135deg); }
+.page .toc-m ul { position: absolute; left: 0; right: 0; top: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; max-height: calc(100vh - 6rem); margin: 0; padding: 0.5rem 0.75rem 0.75rem; overflow-y: auto; list-style: none; background: var(--paper); box-shadow: 0 12px 24px rgb(80 50 40 / 0.15); }
+.page .toc-m li { margin: 0; }
+.toc-m a { display: flex; align-items: center; min-height: 44px; padding: 0.25rem 0.75rem; border-radius: 12px; color: var(--ink); text-decoration: none; line-height: 1.35; }
+.toc a:hover, .toc-m a:hover { background: var(--blush); }
 .page .toc li { margin: 0; }
-.toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; background: var(--paper); text-decoration: none; }
-.toc a:hover { background: var(--blush); }
-.manual section { scroll-margin-top: 1rem; }
+.manual section { scroll-margin-top: 4.5rem; }
 .manual section + section { margin-top: 3rem; }
 .manual h2 { margin: 1.5rem 0 1rem; font-size: 1.625rem; }
 .card { border-radius: 20px; background: var(--paper); overflow: hidden; }
@@ -110,6 +141,7 @@ thead th:last-child, td:last-child { color: var(--rose); font-weight: 600; }
 .page .steps li { position: relative; margin: 0; padding: 1rem 0 1rem 3rem; counter-increment: step; }
 .steps li + li { border-top: 1px solid var(--line); }
 .steps li::before { content: counter(step); position: absolute; left: 0; top: 1rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--rose); color: #fff; font: 700 1rem/1.9rem var(--round); text-align: center; }
+.example { margin: 0; padding: 1rem 1.5rem; overflow-x: auto; border-top: 1px solid var(--line); background: #fbf8f5; font: 0.9375rem/1.6 ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink); }
 .tips { padding: 1.25rem 1.5rem; background: #fdf3f7; }
 .tips h3 { font-size: 1rem; color: #8f3157; }
 .page .tips ul { margin: 0.4rem 0 0; padding-left: 1.2em; color: var(--soft); }
@@ -128,17 +160,24 @@ article + article { margin-top: 4rem; border-top: 1px solid var(--line); }
   .hero .wrap { grid-template-columns: 1.1fr 1fr; min-height: 40rem; }
   .feature { grid-template-columns: 1fr 1fr; gap: 4rem; }
   .feature:nth-child(even) > div { order: 1; }
-  .top .langs { margin-left: auto; }
+  .top .main { order: 0; flex: 0 1 auto; gap: 0 1.25rem; margin: 0; border-top: 0; }
+  .top .main a { flex: none; padding: 0; }
+  .top .main a[aria-current] { box-shadow: none; }
+  .top .wrap { padding-block: 0.75rem; }
   .tiles { width: 41rem; }
-  .more { grid-template-columns: 1fr 1fr; }
+  .more { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   .faq section { grid-template-columns: 2fr 3fr; }
-  .manual { grid-template-columns: 10rem 1fr; gap: 1rem 3rem; }
+  .manual { grid-template-columns: 14rem 1fr; gap: 1rem 3rem; }
   .card { display: grid; grid-template-columns: 1fr 21rem; grid-template-rows: 1fr auto; }
   .shots { grid-column: 2; grid-row: 1 / 3; }
   .tips { grid-column: 1; }
   .manual section:first-child h2 { margin-top: 0; }
-  .page .toc ul { position: sticky; top: 1.5rem; display: block; }
-  .toc a { width: 100%; background: none; }
+  .toc-m { display: none; }
+  .toc { display: block; position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; }
+  .page .toc ul { margin: 0; padding: 0; list-style: none; }
+  .toc a { display: flex; align-items: center; min-height: 44px; padding: 0.25rem 0.75rem; border-radius: 12px; text-decoration: none; }
+  .manual section { scroll-margin-top: 1rem; }
+  .card.plain { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -154,7 +193,7 @@ article + article { margin-top: 4rem; border-top: 1px solid var(--line); }
 <main class="wrap page">
 <article id="en" lang="en">
 <h1>Stitchie Privacy Policy</h1>
-<p class="date">Last updated: December 17, 2026</p>
+<p class="date">Last updated: December 18, 2026</p>
 <p>Stitchie is developed by Shinmin Hsu (“I”). This policy explains what the app stores, what it sends, and what you can do about it.</p>
 <h2>In short</h2>
 <ul><li>Your projects, charts, notes, and photos stay on your device and, if you use backup, in your own iCloud. I cannot see them.</li><li>The app sends usage events to Google Analytics, without your name or project content, so that I can see which features are used.</li><li>The free version shows ads from Google AdMob.</li><li>There is no account, and I do not ask for your name or email address.</li></ul>
@@ -173,6 +212,7 @@ article + article { margin-top: 4rem; border-top: 1px solid var(--line); }
 <p>Google keeps event data for at most 14 months and handles it under <a href="https://policies.google.com/privacy">its privacy policy</a>. The app has no switch to turn analytics off. Deleting the app removes the identifier from your device, and a new installation gets a new one.</p>
 <h2>Ads</h2>
 <p>The free version shows ads from Google AdMob. Google may process your IP address, device information, and how you interact with ads.</p>
+<p>From version 1.2.0, if you are in the European Economic Area, the United Kingdom, or Switzerland, the app first shows Google’s consent form, and ads load only after you make a choice there. You can change your choice at any time in Settings &gt; Ad Privacy Settings.</p>
 <p>The app asks for permission to track you. If you allow it, AdMob can also use your device’s advertising identifier to show ads that are more relevant to you. If you do not, the identifier is not available to AdMob, and you still see ads. You can change this at any time in the iOS Settings app under Privacy &amp; Security &gt; Tracking.</p>
 <p>Premium removes the ads. From version 1.2.0, AdMob does not start at all with Premium. In earlier versions, it still starts together with the app. Google explains how it uses this data in <a href="https://policies.google.com/privacy">its privacy policy</a>.</p>
 <h2>Purchases</h2>
@@ -191,7 +231,7 @@ article + article { margin-top: 4rem; border-top: 1px solid var(--line); }
 </article>
 <article id="zh-TW" lang="zh-TW">
 <h1>Stitchie 隱私權政策</h1>
-<p class="date">最後更新：2026年12月17日</p>
+<p class="date">最後更新：2026年12月18日</p>
 <p>Stitchie 由 Shinmin Hsu（以下稱「我」）開發。這份政策說明 App 會儲存什麼、傳送什麼，以及你可以怎麼處理。</p>
 <h2>重點整理</h2>
 <ul><li>你的專案、織圖、備註和照片存在你的裝置上。使用備份時，也會存到你自己的 iCloud。我看不到這些內容。</li><li>App 會傳送使用事件到 Google Analytics，讓我知道哪些功能有人用。事件不包含你的姓名或專案內容。</li><li>免費版會顯示 Google AdMob 的廣告。</li><li>不需要註冊帳號，我也不會要求你提供姓名或電子郵件。</li></ul>
@@ -210,6 +250,7 @@ article + article { margin-top: 4rem; border-top: 1px solid var(--line); }
 <p>Google 最多保留事件資料 14 個月，並依照<a href="https://policies.google.com/privacy">自己的隱私權政策</a>處理。App 目前沒有關閉使用分析的選項。刪除 App 會移除裝置上的識別碼，重新安裝則會產生新的。</p>
 <h2>廣告</h2>
 <p>免費版會顯示 Google AdMob 的廣告。Google 可能會處理你的 IP 位址、裝置資訊，以及你跟廣告的互動。</p>
+<p>從 1.2.0 版開始，如果你在歐洲經濟區、英國或瑞士，App 會先顯示 Google 的同意視窗，你做出選擇後才會載入廣告。你可以隨時在「設定」&gt;「廣告隱私設定」更改。</p>
 <p>App 會詢問是否允許追蹤。如果你允許，AdMob 也能使用裝置的廣告識別碼，顯示跟你比較相關的廣告。如果不允許，AdMob 就拿不到這個識別碼，但你仍然會看到廣告。你可以隨時在 iOS「設定」的「隱私權與安全性」&gt;「追蹤」更改。</p>
 <p>Premium 會移除廣告。從 1.2.0 版開始，Premium 完全不會啟動 AdMob；較舊的版本仍會隨著 App 啟動。Google 如何使用這些資料，請看 <a href="https://policies.google.com/privacy">Google 的隱私權政策</a>。</p>
 <h2>購買</h2>
@@ -228,7 +269,7 @@ article + article { margin-top: 4rem; border-top: 1px solid var(--line); }
 </article>
 <article id="ja" lang="ja">
 <h1>Stitchie プライバシーポリシー</h1>
-<p class="date">最終更新日：2026年12月17日</p>
+<p class="date">最終更新日：2026年12月18日</p>
 <p>Stitchie は Shinmin Hsu（以下「開発者」）が開発しています。このポリシーでは、アプリが保存する情報、送信する情報、お客様ができることを説明します。</p>
 <h2>概要</h2>
 <ul><li>プロジェクト、チャート、メモ、写真はお使いのデバイスに保存されます。バックアップを使う場合は、お客様自身の iCloud にも保存されます。開発者が見ることはできません。</li><li>どの機能が使われているかを知るため、利用イベントを Google アナリティクスに送信します。お名前やプロジェクトの内容は含まれません。</li><li>無料版では Google AdMob の広告が表示されます。</li><li>アカウント登録は不要で、お名前やメールアドレスをお聞きすることもありません。</li></ul>
@@ -247,6 +288,7 @@ article + article { margin-top: 4rem; border-top: 1px solid var(--line); }
 <p>Google はイベントデータを最長 14 か月保存し、<a href="https://policies.google.com/privacy">Google のプライバシーポリシー</a>に従って扱います。現在、アプリ内で分析をオフにすることはできません。アプリを削除するとデバイス上の識別子も削除され、再インストールすると新しい識別子が作成されます。</p>
 <h2>広告</h2>
 <p>無料版では Google AdMob の広告が表示されます。Google は、IP アドレス、デバイスの情報、広告に対する操作を処理することがあります。</p>
+<p>バージョン 1.2.0 以降、欧州経済領域、英国、スイスでは、最初に Google の同意画面が表示され、選択したあとで広告が読み込まれます。選択は「設定」&gt;「広告のプライバシー設定」でいつでも変更できます。</p>
 <p>アプリはトラッキングの許可を求めます。許可すると、AdMob はデバイスの広告識別子も使い、より関連性の高い広告を表示できます。許可しない場合、AdMob は識別子を利用できませんが、広告は表示されます。この設定は、iOS の「設定」&gt;「プライバシーとセキュリティ」&gt;「トラッキング」でいつでも変更できます。</p>
 <p>Premium では広告が表示されなくなります。バージョン 1.2.0 以降は、Premium で AdMob が起動することはありません。それより前のバージョンでは、アプリと一緒に起動します。Google によるデータの使用については、<a href="https://policies.google.com/privacy">Google のプライバシーポリシー</a>をご覧ください。</p>
 <h2>購入</h2>
